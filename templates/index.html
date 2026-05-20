@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Outline Quiz</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #1a202c;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .quiz-container {
+            background-color: #2d3748;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 25px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+        h1 { color: #63b3ed; margin-top: 0; font-size: 32px; }
+        .map-box {
+            background-color: #4a5568;
+            border-radius: 15px;
+            height: 350px;
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .country-img {
+            max-width: 85%;
+            max-height: 85%;
+            object-fit: contain;
+            filter: brightness(0) invert(1) drop-shadow(0px 8px 8px rgba(0,0,0,0.5));
+        }
+        input[type="text"] {
+            padding: 12px 20px;
+            width: 60%;
+            border: none;
+            border-radius: 8px 0 0 8px;
+            font-size: 16px;
+            outline: none;
+            color: #000;
+        }
+        button {
+            padding: 12px 25px;
+            background-color: #3182ce;
+            color: white;
+            border: none;
+            border-radius: 0 8px 8px 0;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover { background-color: #2b6cb0; }
+        .message { margin-top: 20px; font-weight: bold; font-size: 20px; }
+        .correct { color: #48bb78; }
+        .incorrect { color: #f56565; }
+        .next-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 25px;
+            background-color: #4a5568;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            border: 2px solid #718096;
+        }
+        .next-btn:hover { background-color: #718096; }
+    </style>
+</head>
+<body>
+<div class="quiz-container">
+    <h1>Global Outline Quiz</h1>
+    <p>Can you name this country from its true geographic silhouette?</p>
+    <div class="map-box">
+        <img class="country-img" src="https://raw.githubusercontent.com/djaiss/mapsicon/master/all/{{ code }}/1024.png" alt="Mystery Country">
+    </div>
+    <form method="POST">
+        <div style="display: flex; justify-content: center;">
+            <input type="text" name="guess" placeholder="Type country name..." autofocus required autocomplete="off">
+            <button type="submit">Submit</button>
+        </div>
+    </form>
+    {% if message %}
+        <div class="message {% if 'CORRECT' in message %}correct{% else %}incorrect{% endif %}">
+            {{ message }}
+        </div>
+    {% endif %}
+    <a class="next-btn" href="/next">Next Country ➔</a>
+</div>
+</body>
+</html>
